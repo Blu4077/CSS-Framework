@@ -1,0 +1,59 @@
+/*
+Asked Copilot to see if it can configure the images to be next to the text in the carousel slides. Emphasizing to stay on the CSS file.
+Followed up a question asking to change the sizes of the images I have provided to be within the slide's dimensions.
+Following code is what it produced.
+*/
+
+.carousel-item > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "image title"
+        "image text"
+        "image button";
+    align-content: center;
+    column-gap: 2rem;
+}
+
+.carousel-item > div > a:first-child {
+    grid-area: image;
+    align-self: center;
+    width: 100%;
+}
+
+.carousel-item > div > a:first-child img {
+    display: block;
+    width: 100%;
+    height: clamp(12rem, 25vw, 17.5rem);
+    object-fit: contain;
+}
+
+.carousel-item > div > h3 {
+    grid-area: title;
+    align-self: end;
+}
+
+.carousel-item > div > p {
+    grid-area: text;
+}
+
+.carousel-item > div > div {
+    grid-area: button;
+    align-self: start;
+}
+
+@media (max-width: 767px) {
+    .carousel-item > div {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "image"
+            "title"
+            "text"
+            "button";
+        row-gap: 0.75rem;
+    }
+
+    .carousel-item > div > a:first-child img {
+        height: clamp(10rem, 55vw, 13.75rem);
+    }
+}
